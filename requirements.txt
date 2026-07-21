@@ -1,0 +1,17 @@
+statsbombpy==1.14.0
+requests==2.31.0
+beautifulsoup4==4.12.3
+lxml==5.1.0
+pandas==2.2.1
+numpy==1.26.4
+sqlalchemy==2.0.28
+psycopg2-binary==2.9.9
+python-dotenv==1.0.1
+kaggle==1.6.12
+dbt-core==1.7.9
+dbt-postgres==1.7.9
+mplsoccer==1.6.1
+matplotlib==3.8.3
+Pillow==10.2.0
+jupyter==1.0.0
+ipykernel==6.29.3

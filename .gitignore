@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+data/raw/
+notebooks/.ipynb_checkpoints/
+extraction_log.txt

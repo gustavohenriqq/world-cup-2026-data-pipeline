@@ -1,0 +1,70 @@
+version: 2
+
+sources:
+  - name: raw_statsbomb
+    schema: raw
+    description: "Dados event-level da Copa 2022 via StatsBomb Open Data"
+    tables:
+      - name: statsbomb_matches
+        columns:
+          - name: match_id
+            tests: [not_null, unique]
+      - name: statsbomb_events
+        columns:
+          - name: id
+            tests: [not_null]
+      - name: statsbomb_lineups
+
+  - name: raw_football_data
+    schema: raw
+    description: "Dados estruturais da Copa 2026 via football-data.org"
+    tables:
+      - name: fd_matches
+        columns:
+          - name: match_id
+            tests: [not_null, unique]
+      - name: fd_teams
+        columns:
+          - name: team_id
+            tests: [not_null, unique]
+      - name: fd_standings
+
+  - name: raw_fbref
+    schema: raw
+    description: "Métricas avançadas da Copa 2026 via FBref (xG, xA, passes progressivos)"
+    tables:
+      - name: fbref_standard_stats
+        description: "Gols, assistências, xG, xA, minutos por jogador"
+      - name: fbref_shooting_stats
+        description: "Chutes, chutes no gol, npxG por jogador"
+      - name: fbref_passing_stats
+        description: "Passes progressivos, acurácia, xA por jogador"
+      - name: fbref_possession_stats
+        description: "Dribles, conduções, pressões por jogador"
+      - name: fbref_misc_stats
+        description: "Duelos, recuperações, faltas por jogador"
+      - name: fbref_fixtures
+        description: "Resultados e xG por partida"
+
+  - name: raw_weather
+    schema: raw
+    description: "Clima por partida da Copa 2026 via Open-Meteo (grátis, sem API key)"
+    tables:
+      - name: match_weather
+        description: "Temperatura, chuva e vento no estádio no dia do jogo"
+
+  - name: raw_espn
+    schema: raw
+    description: "Estatísticas detalhadas por partida da Copa 2026 via API pública da ESPN"
+    tables:
+      - name: espn_matches
+        description: "Partidas: placar, estádio, cidade, público, status"
+        columns:
+          - name: match_id
+            tests: [not_null, unique]
+      - name: espn_team_match_stats
+        description: "28 estatísticas por time por partida (posse, chutes, passes, desarmes...)"
+      - name: espn_match_events
+        description: "Timeline: gols e cartões com minuto e jogador"
+      - name: espn_player_match_stats
+        description: "Estatísticas por jogador por partida (inclui goleiros: defesas, gols sofridos)"

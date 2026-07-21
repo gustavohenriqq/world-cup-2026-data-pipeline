@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fct_match_stats
+    description: "Estatísticas por partida da Copa 2026 — tabela principal do dashboard"
+    columns:
+      - name: match_id
+        tests: [not_null, unique]
+      - name: home_team
+        tests: [not_null]
+      - name: away_team
+        tests: [not_null]
+      - name: home_score
+        tests: [not_null]
+      - name: away_score
+        tests: [not_null]
+      - name: total_goals
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 30
+
+  - name: dim_teams
+    description: "Dimensão seleções com desempenho acumulado"
+    columns:
+      - name: team_id
+        tests: [not_null, unique]
+      - name: team_name
+        tests: [not_null]
+      - name: points
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100
